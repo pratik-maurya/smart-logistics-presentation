@@ -9,6 +9,8 @@
     var totalSlides = 15;
     var nav = document.createElement('div');
     nav.className = 'slide-nav';
+    var previousTarget = current > 1 ? 'slide' + (current - 1) + '.html' : null;
+    var nextTarget = current < totalSlides ? 'slide' + (current + 1) + '.html' : null;
 
     function createButton(label, target, icon, disabled, modifier) {
         var element = document.createElement(disabled ? 'span' : 'a');
@@ -24,13 +26,40 @@
     }
 
     nav.appendChild(
-        createButton('Previous', 'slide' + (current - 1) + '.html', '&larr;', current === 1, 'previous')
+        createButton('Previous', previousTarget, '&larr;', current === 1, 'previous')
     );
     nav.appendChild(
-        createButton('Next', 'slide' + (current + 1) + '.html', '&rarr;', current === totalSlides, 'next')
+        createButton('Next', nextTarget, '&rarr;', current === totalSlides, 'next')
     );
 
     document.addEventListener('DOMContentLoaded', function () {
         document.body.appendChild(nav);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.defaultPrevented) {
+            return;
+        }
+
+        var target = event.target;
+        var tagName = target && target.tagName ? target.tagName.toLowerCase() : '';
+        var isTypingTarget = target && (
+            target.isContentEditable ||
+            tagName === 'input' ||
+            tagName === 'textarea' ||
+            tagName === 'select'
+        );
+
+        if (isTypingTarget) {
+            return;
+        }
+
+        if (event.key === 'ArrowLeft' && previousTarget) {
+            window.location.href = previousTarget;
+        }
+
+        if (event.key === 'ArrowRight' && nextTarget) {
+            window.location.href = nextTarget;
+        }
     });
 })();
