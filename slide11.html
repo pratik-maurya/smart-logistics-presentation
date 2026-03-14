@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>IKS Integration</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            background-color: #f8fafc; /* Slate 50 */
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Decorative Background Elements (Solids) */
+        .bg-circle-1 {
+            position: absolute;
+            top: -150px;
+            left: -150px;
+            width: 600px;
+            height: 600px;
+            background-color: #f0fdfa; /* Teal 50 */
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bg-circle-2 {
+            position: absolute;
+            bottom: -150px;
+            right: -150px;
+            width: 600px;
+            height: 600px;
+            background-color: #fff7ed; /* Orange 50 */
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 60px;
+            flex: 1;
+        }
+
+        /* Header Styles */
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #fffbeb; /* Amber 50 */
+            color: #b45309; /* Amber 700 */
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #fde68a;
+            margin-bottom: 16px;
+        }
+
+        /* Column Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            flex: 1;
+            margin-top: 20px;
+        }
+
+        /* Column Cards */
+        .column-card {
+            background-color: white;
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Column Headers */
+        .column-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .header-icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        /* Left Column Theme (IKS - Orange/Amber) */
+        .theme-iks .header-icon-box { background-color: #fff7ed; color: #ea580c; }
+        .theme-iks { border-top: 6px solid #f97316; }
+        .theme-iks .bullet-point i { color: #f97316; }
+
+        /* Right Column Theme (AI - Teal/Blue) */
+        .theme-ai .header-icon-box { background-color: #f0fdfa; color: #0d9488; }
+        .theme-ai { border-top: 6px solid #14b8a6; }
+        .theme-ai .bullet-point i { color: #14b8a6; }
+
+        /* List Items */
+        .bullet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bullet-point {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .bullet-icon {
+            margin-top: 4px;
+            font-size: 14px;
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background-color: #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bullet-content h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 4px;
+            margin-top: 0;
+        }
+
+        .bullet-content p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Connecting Element */
+        .connection-arrow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            color: #94a3b8;
+            font-size: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Background Pattern in Cards */
+        .card-pattern {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            opacity: 0.05;
+            font-size: 200px;
+            line-height: 1;
+            transform: translate(20%, 20%);
+            pointer-events: none;
+        }
+
+    </style>
+<link href="slide-nav.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Background Elements -->
+<div class="bg-circle-1"></div>
+<div class="bg-circle-2"></div>
+<div class="main-container">
+<!-- Header -->
+<div class="mb-6">
+<div class="header-badge">
+<i class="fa-solid fa-dharmachakra"></i>
+<span>Values Integration</span>
+</div>
+<h1 class="text-4xl font-bold text-slate-800" style="font-family: 'Space Grotesk', sans-serif;">Integrating Indian Knowledge Systems (IKS)</h1>
+<p class="text-slate-500 text-lg mt-2 max-w-3xl">Bridging traditional sustainability wisdom with modern artificial intelligence for responsible logistics.</p>
+</div>
+<!-- Content Grid -->
+<div class="content-grid relative">
+<!-- Center Connector -->
+<div class="connection-arrow">
+<i class="fa-solid fa-arrow-right-arrow-left"></i>
+</div>
+<!-- Left Column: IKS Principles -->
+<div class="column-card theme-iks">
+<div class="card-pattern">
+<i class="fa-solid fa-leaf"></i>
+</div>
+<div class="column-header">
+<div class="header-icon-box">
+<i class="fa-solid fa-seedling"></i>
+</div>
+<div>
+<h3 class="font-bold text-2xl text-slate-800 font-space">IKS Sustainability Principles</h3>
+<p class="text-sm text-slate-500">Core values from traditional wisdom</p>
+</div>
+</div>
+<div class="bullet-list">
+<div class="bullet-point">
+<div class="bullet-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+<div class="bullet-content">
+<h4>Ethical Business Practices</h4>
+<p>Conducting trade with fairness (Dharma), ensuring equitable value distribution across the supply chain network.</p>
+</div>
+</div>
+<div class="bullet-point">
+<div class="bullet-icon"><i class="fa-solid fa-recycle"></i></div>
+<div class="bullet-content">
+<h4>Sustainable Resource Utilization</h4>
+<p>Viewing resources as borrowed from nature, emphasizing minimal waste and circular economy principles.</p>
+</div>
+</div>
+<div class="bullet-point">
+<div class="bullet-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+<div class="bullet-content">
+<h4>Balanced Economic Growth</h4>
+<p>Prioritizing long-term community welfare (Lokasangraha) over short-term profit maximization.</p>
+</div>
+</div>
+<div class="bullet-point">
+<div class="bullet-icon"><i class="fa-solid fa-users-gear"></i></div>
+<div class="bullet-content">
+<h4>Responsible Use of Technology</h4>
+<p>Ensuring tools serve humanity without disrupting ecological or social harmony.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Application -->
+<div class="column-card theme-ai">
+<div class="card-pattern">
+<i class="fa-solid fa-microchip"></i>
+</div>
+<div class="column-header">
+<div class="header-icon-box">
+<i class="fa-solid fa-robot"></i>
+</div>
+<div>
+<h3 class="font-bold text-2xl text-slate-800 font-space">AI-Driven Sustainable Logistics</h3>
+<p class="text-sm text-slate-500">Modern technological implementation</p>
+</div>
+</div>
+<div class="bullet-list">
+<div class="bullet-point">
+<div class="bullet-icon"><i class="fa-solid fa-box-open"></i></div>
+<div class="bullet-content">
+<h4>Demand-Supply Alignment</h4>
+<p>AI forecasting aligns inventory precisely with market needs, significantly reducing overstock waste and spoilage.</p>
+</div>
+</div>
+<div class="bullet-point">
+<div class="bullet-icon"><i class="fa-solid fa-truck-fast"></i></div>
+<div class="bullet-content">
+<h4>Optimized Route Planning</h4>
+<p>Predictive analytics minimizes fuel consumption and carbon footprint through intelligent route optimization.</p>
+</div>
+</div>
+<div class="bullet-point">
+<div class="bullet-icon"><i class="fa-solid fa-chart-line"></i></div>
+<div class="bullet-content">
+<h4>Transparent Decision Making</h4>
+<p>Data-driven insights enable objective, fair resource allocation, reducing biases in logistics operations.</p>
+</div>
+</div>
+<div class="bullet-point">
+<div class="bullet-icon"><i class="fa-solid fa-user-check"></i></div>
+<div class="bullet-content">
+<h4>Human-in-the-Loop Governance</h4>
+<p>AI assists rather than replaces human judgment, maintaining accountability and ethical oversight.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Citation/Footer -->
+<div class="absolute bottom-6 left-60 right-60 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm rounded-full border border-slate-200">
+<i class="fa-solid fa-book-open text-slate-400 text-xs"></i>
+<p class="text-xs text-slate-500 font-medium">Framework aligns with Shawon et al. (2025) on sustainable logistics models.</p>
+</div>
+</div>
+<div class="absolute bottom-6 right-8 text-slate-400 text-sm font-medium">
+            11
+        </div>
+</div>
+<script src="slide-nav.js"></script>
+</body>
+</html>

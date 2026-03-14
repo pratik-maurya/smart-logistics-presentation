@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Hero Title Slide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            background-color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Simulating the gradient background without using CSS gradients for export compatibility */
+        .bg-layer-1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f8fafc; /* Very light slate */
+            z-index: 1;
+        }
+        
+        .blob-1 {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background-color: #e0e7ff; /* Indigo 100 */
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 2;
+            filter: blur(80px);
+        }
+        
+        .blob-2 {
+            position: absolute;
+            bottom: -150px;
+            left: -100px;
+            width: 700px;
+            height: 700px;
+            background-color: #ede9fe; /* Violet 100 */
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 2;
+            filter: blur(80px);
+        }
+        
+        .blob-3 {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 400px;
+            background-color: #f0f9ff; /* Sky 50 */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 2;
+            filter: blur(60px);
+        }
+
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .accent-text {
+            color: #4f46e5; /* Indigo 600 */
+        }
+        
+        .secondary-text {
+            color: #64748b; /* Slate 500 */
+        }
+
+        .icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            color: #4f46e5;
+            font-size: 24px;
+        }
+
+        .tech-pill {
+            background-color: rgba(79, 70, 229, 0.1);
+            color: #4338ca;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 80px;
+        }
+        
+        /* Grid pattern overlay */
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 3;
+            pointer-events: none;
+        }
+    </style>
+<link href="slide-nav.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Background Layers -->
+<div class="bg-layer-1"></div>
+<div class="blob-1"></div>
+<div class="blob-2"></div>
+<div class="blob-3"></div>
+<div class="grid-pattern"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Conference Badge -->
+<div class="mb-10 animate-fade-in-down" style="animation-duration: 0.8s;">
+<div class="glass-card px-6 py-2 rounded-full inline-flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+<p class="text-sm font-semibold text-slate-600 tracking-wide uppercase">International Multidisciplinary Conference on IKS</p>
+</div>
+</div>
+<!-- Main Title -->
+<div class="max-w-5xl mb-6 relative">
+<h1 class="text-6xl font-extrabold text-slate-900 leading-tight mb-2" style="font-family: 'Space Grotesk', sans-serif;">
+                AI-Based Sales Forecasting for <br/>
+<span class="text-transparent bg-clip-text" style="color: #4f46e5;">Sustainable Smart Logistics Systems</span>
+</h1>
+<div class="absolute -right-10 -top-10 text-indigo-200 opacity-30 text-9xl">
+<i class="fa-solid fa-quote-right"></i>
+</div>
+</div>
+<!-- Subtitle -->
+<div class="max-w-3xl mb-12">
+<p class="text-2xl font-light text-slate-600 leading-relaxed">
+                Integrating Artificial Intelligence with <span class="font-medium text-slate-800">Indian Knowledge Systems (IKS)</span>
+</p>
+</div>
+<!-- Presenter Card -->
+<div class="glass-card p-8 rounded-2xl w-full max-w-4xl flex items-center justify-between mb-12 transform hover:scale-[1.01] transition-transform duration-300">
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-3xl shadow-sm border border-indigo-200">
+<i class="fa-regular fa-user"></i>
+</div>
+<div class="text-left">
+<p class="text-xs font-bold text-indigo-500 uppercase tracking-wider mb-1">Presenter</p>
+<h2 class="text-2xl font-bold text-slate-800">Pratik Maurya</h2>
+<p class="text-slate-500 font-medium">M.Sc IT</p>
+</div>
+</div>
+<div class="h-12 w-px bg-slate-200 mx-4"></div>
+<div class="text-left flex-1 pl-4">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Institution</p>
+<p class="text-lg text-slate-700 font-medium leading-tight">Chandrabhan Sharma College of Arts, Commerce and Science</p>
+</div>
+</div>
+<!-- Tech Stack / Key Themes -->
+<div class="flex items-center gap-6">
+<div class="tech-pill glass-card border-indigo-100">
+<i class="fa-solid fa-brain"></i>
+<span>Artificial Intelligence</span>
+</div>
+<div class="tech-pill glass-card border-indigo-100">
+<i class="fa-solid fa-cloud-arrow-up"></i>
+<span>Cloud Database</span>
+</div>
+<div class="tech-pill glass-card border-indigo-100">
+<i class="fa-solid fa-truck-fast"></i>
+<span>Smart Logistics</span>
+</div>
+<div class="tech-pill glass-card border-indigo-100">
+<i class="fa-solid fa-chart-line"></i>
+<span>Predictive Analytics</span>
+</div>
+</div>
+</div>
+<!-- Decorative Corner Elements -->
+<div class="absolute top-10 left-10 opacity-20">
+<svg fill="none" height="100" viewbox="0 0 100 100" width="100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" r="40" stroke="#6366f1" stroke-width="2"></circle>
+<path d="M50 10V90" stroke="#6366f1" stroke-width="2"></path>
+<path d="M10 50H90" stroke="#6366f1" stroke-width="2"></path>
+</svg>
+</div>
+<div class="absolute bottom-10 right-10 opacity-20">
+<svg fill="none" height="60" viewbox="0 0 120 60" width="120" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#6366f1" height="60" width="20" x="0" y="0"></rect>
+<rect fill="#6366f1" height="40" width="20" x="30" y="20"></rect>
+<rect fill="#6366f1" height="25" width="20" x="60" y="35"></rect>
+<rect fill="#6366f1" height="50" width="20" x="90" y="10"></rect>
+</svg>
+</div>
+<script src="slide-nav.js"></script>
+</body>
+</html>

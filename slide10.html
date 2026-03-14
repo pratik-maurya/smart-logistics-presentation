@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>System Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            background-color: #f8fafc; /* Slate 50 */
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Elements - Using solids instead of gradients for export compatibility */
+        .bg-shape-1 {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background-color: #eff6ff; /* Blue 50 */
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bg-shape-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: #f5f3ff; /* Violet 50 */
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 60px;
+            flex: 1;
+        }
+
+        /* Header Styles */
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #e0e7ff;
+            color: #4338ca;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #c7d2fe;
+            margin-bottom: 12px;
+        }
+
+        /* Architecture Stack Container */
+        .stack-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        /* Connection Lines */
+        .connection-line {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            background-color: #e2e8f0;
+            z-index: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        /* Layer Card */
+        .layer-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 20px 32px;
+            width: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .layer-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1;
+        }
+
+        /* Icon styling */
+        .layer-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 24px;
+            flex-shrink: 0;
+        }
+
+        /* Specific Layer Styles */
+        /* Layer 1: Frontend */
+        .layer-frontend { border-left: 6px solid #dd0031; }
+        .layer-frontend .layer-icon { background-color: #fff1f2; color: #dd0031; }
+        
+        /* Layer 2: Database */
+        .layer-database { border-left: 6px solid #f59e0b; }
+        .layer-database .layer-icon { background-color: #fffbeb; color: #f59e0b; }
+
+        /* Layer 3: ML Engine */
+        .layer-ml { border-left: 6px solid #3b82f6; }
+        .layer-ml .layer-icon { background-color: #eff6ff; color: #3b82f6; }
+
+        /* Layer 4: Dashboard */
+        .layer-dashboard { border-left: 6px solid #8b5cf6; }
+        .layer-dashboard .layer-icon { background-color: #f5f3ff; color: #8b5cf6; }
+
+        /* Content Typography */
+        .layer-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .layer-desc {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Feature Badges */
+        .feature-badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-red { background-color: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+        .badge-amber { background-color: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+        .badge-blue { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .badge-violet { background-color: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+
+        /* Down Arrow between layers */
+        .flow-arrow {
+            color: #94a3b8;
+            font-size: 18px;
+            margin: -10px 0;
+            z-index: 2;
+            background-color: #f8fafc;
+            padding: 4px;
+            border-radius: 50%;
+        }
+
+    </style>
+<link href="slide-nav.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Background Shapes -->
+<div class="bg-shape-1"></div>
+<div class="bg-shape-2"></div>
+<div class="main-container">
+<!-- Header -->
+<div class="flex flex-col items-center mb-2">
+<div class="header-badge">
+<i class="fa-solid fa-layer-group"></i>
+<span>Technical Stack</span>
+</div>
+<h1 class="text-3xl font-bold text-slate-800" style="font-family: 'Space Grotesk', sans-serif;">System Architecture</h1>
+<p class="text-slate-500 text-base mt-2">Modular four-tier architecture ensuring scalability, real-time synchronization, and robust prediction capabilities.</p>
+</div>
+<!-- Stack Diagram -->
+<div class="stack-container">
+<!-- Vertical Line -->
+<div class="connection-line"></div>
+<!-- Layer 1: Angular Frontend -->
+<div class="layer-card layer-frontend">
+<div class="flex items-center flex-1">
+<div class="layer-icon">
+<i class="fa-brands fa-angular"></i>
+</div>
+<div>
+<h3 class="layer-title">Angular Frontend</h3>
+<p class="layer-desc">Responsive web interface for user interaction and data visualization.</p>
+</div>
+</div>
+<div class="feature-badge badge-red">
+<i class="fa-solid fa-laptop-code"></i>
+<span>User Interface</span>
+</div>
+</div>
+<i class="fa-solid fa-arrow-down flow-arrow"></i>
+<!-- Layer 2: Firebase Cloud Database -->
+<div class="layer-card layer-database">
+<div class="flex items-center flex-1">
+<div class="layer-icon">
+<i class="fa-solid fa-cloud"></i>
+</div>
+<div>
+<h3 class="layer-title">Firebase Cloud Database</h3>
+<p class="layer-desc">NoSQL cloud storage for real-time data synchronization and invoice management.</p>
+</div>
+</div>
+<div class="feature-badge badge-amber">
+<i class="fa-solid fa-bolt"></i>
+<span>Real-time Sync</span>
+</div>
+</div>
+<i class="fa-solid fa-arrow-down flow-arrow"></i>
+<!-- Layer 3: Python ML Engine -->
+<div class="layer-card layer-ml">
+<div class="flex items-center flex-1">
+<div class="layer-icon">
+<i class="fa-brands fa-python"></i>
+</div>
+<div>
+<h3 class="layer-title">Python ML Engine</h3>
+<p class="layer-desc">Predictive modeling core utilizing Scikit-Learn for linear regression analysis.</p>
+</div>
+</div>
+<div class="feature-badge badge-blue">
+<i class="fa-solid fa-brain"></i>
+<span>Scalable AI</span>
+</div>
+</div>
+<i class="fa-solid fa-arrow-down flow-arrow"></i>
+<!-- Layer 4: Prediction Dashboard -->
+<div class="layer-card layer-dashboard">
+<div class="flex items-center flex-1">
+<div class="layer-icon">
+<i class="fa-solid fa-chart-pie"></i>
+</div>
+<div>
+<h3 class="layer-title">Prediction Dashboard</h3>
+<p class="layer-desc">Analytics view presenting forecasted sales, customer insights, and reports.</p>
+</div>
+</div>
+<div class="feature-badge badge-violet">
+<i class="fa-solid fa-table-columns"></i>
+<span>Actionable Insights</span>
+</div>
+</div>
+</div>
+<!-- Citation/Footer -->
+<div class="absolute bottom-6 right-8 text-slate-400 text-sm font-medium">
+            10
+        </div>
+<div class="absolute bottom-6 left-60 right-60 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full border border-slate-200 shadow-sm">
+<i class="fa-solid fa-info-circle text-slate-400 text-xs"></i>
+<p class="text-xs text-slate-500 font-medium">Architecture designed for the proposed Smart Logistics System (2026)</p>
+</div>
+</div>
+</div>
+<script src="slide-nav.js"></script>
+</body>
+</html>

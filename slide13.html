@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Future Scope</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            background-color: #f8fafc; /* Slate 50 */
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ambient Background Blobs */
+        .blob-1 {
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 800px;
+            height: 800px;
+            background-color: #e0e7ff; /* Indigo 100 */
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: 0;
+        }
+        
+        .blob-2 {
+            position: absolute;
+            bottom: -200px;
+            left: -200px;
+            width: 800px;
+            height: 800px;
+            background-color: #f0f9ff; /* Sky 50 */
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 60px;
+        }
+
+        /* Header Styles */
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f3e8ff; /* Purple 100 */
+            color: #7e22ce; /* Purple 700 */
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #d8b4fe;
+            margin-bottom: 12px;
+        }
+
+        /* Grid Layout */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 24px;
+            flex: 1;
+            margin-top: 10px;
+        }
+
+        /* Tile Styles */
+        .roadmap-tile {
+            background-color: white;
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-tile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1;
+        }
+
+        /* Decorative Tech Pattern (Dots) */
+        .tile-pattern {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 8px 8px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        /* Large Background Icon Faded */
+        .bg-icon-faded {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 160px;
+            opacity: 0.03;
+            z-index: 0;
+            transform: rotate(-15deg);
+        }
+
+        /* Content Z-Index */
+        .tile-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Icon Container */
+        .tile-icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        /* Theme: Blue (ARIMA) */
+        .theme-blue .tile-icon-box { background-color: #eff6ff; color: #2563eb; border: 1px solid #dbeafe; }
+        .theme-blue .tile-title { color: #1e3a8a; }
+        .theme-blue .progress-bar { background-color: #3b82f6; }
+        .theme-blue:hover { border-color: #93c5fd; }
+
+        /* Theme: Teal (IoT) */
+        .theme-teal .tile-icon-box { background-color: #f0fdfa; color: #0d9488; border: 1px solid #ccfbf1; }
+        .theme-teal .tile-title { color: #134e4a; }
+        .theme-teal .progress-bar { background-color: #14b8a6; }
+        .theme-teal:hover { border-color: #5eead4; }
+
+        /* Theme: Purple (Blockchain) */
+        .theme-purple .tile-icon-box { background-color: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; }
+        .theme-purple .tile-title { color: #4c1d95; }
+        .theme-purple .progress-bar { background-color: #8b5cf6; }
+        .theme-purple:hover { border-color: #c4b5fd; }
+
+        /* Theme: Orange (Real-time) */
+        .theme-orange .tile-icon-box { background-color: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; }
+        .theme-orange .tile-title { color: #7c2d12; }
+        .theme-orange .progress-bar { background-color: #f97316; }
+        .theme-orange:hover { border-color: #fdba74; }
+
+        /* Typography */
+        .tile-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .tile-desc {
+            font-size: 15px;
+            color: #64748b;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Bottom Status Indicator */
+        .tile-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .status-badge {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .arrow-icon {
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+        
+        .roadmap-tile:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+
+    </style>
+<link href="slide-nav.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Background Blobs -->
+<div class="blob-1"></div>
+<div class="blob-2"></div>
+<div class="main-container">
+<!-- Header -->
+<div class="flex flex-col items-center mb-6">
+<div class="header-badge">
+<i class="fa-solid fa-rocket"></i>
+<span>Development Roadmap</span>
+</div>
+<h1 class="text-4xl font-bold text-slate-800" style="font-family: 'Space Grotesk', sans-serif;">Future Scope</h1>
+<p class="text-slate-500 text-lg mt-2 text-center max-w-2xl">Upcoming technological enhancements to evolve the Smart Logistics System into an autonomous ecosystem.</p>
+</div>
+<!-- 2x2 Grid -->
+<div class="roadmap-grid">
+<!-- Tile 1: Advanced Forecasting (Blue) -->
+<div class="roadmap-tile theme-blue">
+<div class="tile-pattern"></div>
+<div class="bg-icon-faded text-blue-500">
+<i class="fa-solid fa-chart-line"></i>
+</div>
+<div class="tile-content">
+<div class="tile-icon-box">
+<i class="fa-solid fa-wave-square"></i>
+</div>
+<h3 class="tile-title">Advanced Forecasting Models</h3>
+<p class="tile-desc">Moving beyond linear regression to implement ARIMA and LSTM (Long Short-Term Memory) neural networks. These models will capture complex non-linear patterns and seasonality in sales data for higher precision.</p>
+<div class="tile-footer">
+<span class="status-badge text-blue-600">
+<i class="fa-solid fa-flask"></i> Phase 2 Research
+                        </span>
+<i class="fa-solid fa-arrow-right arrow-icon text-blue-400"></i>
+</div>
+</div>
+</div>
+<!-- Tile 2: IoT Tracking (Teal) -->
+<div class="roadmap-tile theme-teal">
+<div class="tile-pattern"></div>
+<div class="bg-icon-faded text-teal-500">
+<i class="fa-solid fa-satellite-dish"></i>
+</div>
+<div class="tile-content">
+<div class="tile-icon-box">
+<i class="fa-solid fa-tower-broadcast"></i>
+</div>
+<h3 class="tile-title">IoT-Based Logistics Tracking</h3>
+<p class="tile-desc">Deploying Internet of Things (IoT) sensors on fleet vehicles and packages. This enables granular monitoring of location, temperature, and humidity, feeding live data into the prediction engine.</p>
+<div class="tile-footer">
+<span class="status-badge text-teal-600">
+<i class="fa-solid fa-rss"></i> Hardware Integration
+                        </span>
+<i class="fa-solid fa-arrow-right arrow-icon text-teal-400"></i>
+</div>
+</div>
+</div>
+<!-- Tile 3: Blockchain (Purple) -->
+<div class="roadmap-tile theme-purple">
+<div class="tile-pattern"></div>
+<div class="bg-icon-faded text-purple-500">
+<i class="fa-solid fa-link"></i>
+</div>
+<div class="tile-content">
+<div class="tile-icon-box">
+<i class="fa-brands fa-hive"></i>
+</div>
+<h3 class="tile-title">Supply Chain Transparency</h3>
+<p class="tile-desc">Implementing Blockchain ledgers to create an immutable record of product journey. This enhances trust between stakeholders and verifies sustainability claims through cryptographic proof.</p>
+<div class="tile-footer">
+<span class="status-badge text-purple-600">
+<i class="fa-solid fa-shield-halved"></i> Security Layer
+                        </span>
+<i class="fa-solid fa-arrow-right arrow-icon text-purple-400"></i>
+</div>
+</div>
+</div>
+<!-- Tile 4: Real-time Analytics (Orange) -->
+<div class="roadmap-tile theme-orange">
+<div class="tile-pattern"></div>
+<div class="bg-icon-faded text-orange-500">
+<i class="fa-solid fa-bolt"></i>
+</div>
+<div class="tile-content">
+<div class="tile-icon-box">
+<i class="fa-solid fa-stopwatch"></i>
+</div>
+<h3 class="tile-title">Real-Time Predictive Analytics</h3>
+<p class="tile-desc">Upgrading the pipeline to process streaming data. This allows the system to recalculate delivery ETAs and stock requirements dynamically as traffic or demand spikes occur.</p>
+<div class="tile-footer">
+<span class="status-badge text-orange-600">
+<i class="fa-solid fa-server"></i> Pipeline Upgrade
+                        </span>
+<i class="fa-solid fa-arrow-right arrow-icon text-orange-400"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Citation/Footer -->
+<!-- <div class="absolute bottom-6 left-60 right-60 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm rounded-full border border-slate-200">
+<i class="fa-solid fa-lightbulb text-slate-400 text-xs"></i>
+<p class="text-xs text-slate-500 font-medium">Research directions aligned with <span class="italic">Douaioui et al. (2024)</span> &amp; <span class="italic">Carbonneau et al. (2022)</span></p>
+</div>
+</div> -->
+<div class="absolute bottom-6 right-8 text-slate-400 text-sm font-medium">
+            13
+        </div>
+</div>
+<script src="slide-nav.js"></script>
+</body>
+</html>

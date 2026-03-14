@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>References</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            background-color: #f8fafc; /* Slate 50 */
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ambient Background Shapes (Solid colors to simulate gradient feel) */
+        .bg-shape-1 {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: #eff6ff; /* Blue 50 */
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bg-shape-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 600px;
+            height: 600px;
+            background-color: #f5f3ff; /* Violet 50 */
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 60px;
+            flex: 1;
+        }
+
+        /* Header Styles */
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #e0e7ff;
+            color: #4338ca;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #c7d2fe;
+            margin-bottom: 12px;
+        }
+
+        /* References List Container */
+        .references-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        /* Citation Card */
+        .citation-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .citation-card:hover {
+            transform: translateX(8px);
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Icon Box */
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Citation Content */
+        .citation-content {
+            flex: 1;
+        }
+
+        .citation-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .citation-authors {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Type Tags */
+        .type-tag {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Theme Variants */
+        /* Documentation */
+        .theme-tech .icon-box { background-color: #eff6ff; color: #3b82f6; }
+        .theme-tech .type-tag { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+        .theme-tech:hover { border-left: 4px solid #3b82f6; }
+
+        /* Book */
+        .theme-book .icon-box { background-color: #f0fdfa; color: #0d9488; }
+        .theme-book .type-tag { background-color: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
+        .theme-book:hover { border-left: 4px solid #0d9488; }
+
+        /* Journal */
+        .theme-journal .icon-box { background-color: #f5f3ff; color: #7c3aed; }
+        .theme-journal .type-tag { background-color: #ede9fe; color: #6d28d9; border: 1px solid #ddd6fe; }
+        .theme-journal:hover { border-left: 4px solid #7c3aed; }
+
+        /* Footer Note */
+        .footer-note {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            padding: 10px 24px;
+            border-radius: 50px;
+            align-self: center;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+    </style>
+<link href="slide-nav.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Background Shapes -->
+<div class="bg-shape-1"></div>
+<div class="bg-shape-2"></div>
+<div class="main-container">
+<!-- Header -->
+<div class="flex flex-col items-center mb-6">
+<div class="header-badge">
+<i class="fa-solid fa-graduation-cap"></i>
+<span>Academic Resources</span>
+</div>
+<h1 class="text-3xl font-bold text-slate-800" style="font-family: 'Space Grotesk', sans-serif;">References</h1>
+<p class="text-slate-500 text-base mt-2 text-center">Key literature and frameworks supporting the research.</p>
+</div>
+<!-- References List -->
+<div class="references-list">
+<!-- Citation 1 -->
+<div class="citation-card theme-tech">
+<div class="icon-box">
+<i class="fa-brands fa-python"></i>
+</div>
+<div class="citation-content">
+<h3 class="citation-title">Scikit-Learn: Machine Learning in Python</h3>
+<p class="citation-authors">Pedregosa, F., Varoquaux, G., Gramfort, A., et al. (2011)</p>
+</div>
+<div class="type-tag">Documentation</div>
+</div>
+<!-- Citation 2 -->
+<div class="citation-card theme-book">
+<div class="icon-box">
+<i class="fa-solid fa-book-open"></i>
+</div>
+<div class="citation-content">
+<h3 class="citation-title">Forecasting: Principles and Practice</h3>
+<p class="citation-authors">Hyndman, R.J. &amp; Athanasopoulos, G. (2018)</p>
+</div>
+<div class="type-tag">Book</div>
+</div>
+<!-- Citation 3 -->
+<div class="citation-card theme-book">
+<div class="icon-box">
+<i class="fa-solid fa-truck-ramp-box"></i>
+</div>
+<div class="citation-content">
+<h3 class="citation-title">Supply Chain Management: Strategy, Planning, and Operation</h3>
+<p class="citation-authors">Chopra, S. &amp; Meindl, P. (2016)</p>
+</div>
+<div class="type-tag">Book</div>
+</div>
+<!-- Citation 4 -->
+<div class="citation-card theme-journal">
+<div class="icon-box">
+<i class="fa-solid fa-microchip"></i>
+</div>
+<div class="citation-content">
+<h3 class="citation-title">Artificial Intelligence in Supply Chain Management: A Review</h3>
+<p class="citation-authors">Douaioui, K. et al. (2024)</p>
+</div>
+<div class="type-tag">Journal Article</div>
+</div>
+<!-- Citation 5 -->
+<div class="citation-card theme-journal">
+<div class="icon-box">
+<i class="fa-solid fa-brain"></i>
+</div>
+<div class="citation-content">
+<h3 class="citation-title">Machine Learning for Demand Forecasting in Supply Chains</h3>
+<p class="citation-authors">Carbonneau, R., Laframboise, K., &amp; Vahidov, R. (2022)</p>
+</div>
+<div class="type-tag">Journal Article</div>
+</div>
+</div>
+<!-- Footer Note -->
+<div class="footer-note">
+<i class="fa-solid fa-circle-info text-blue-500 text-sm"></i>
+<p class="text-sm text-slate-500 font-medium">Note: A complete bibliography including 20+ additional citations is available in the full conference paper.</p>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-slate-400 text-sm font-medium">
+            15
+        </div>
+</div>
+<script src="slide-nav.js"></script>
+</body>
+</html>

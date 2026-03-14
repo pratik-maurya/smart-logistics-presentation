@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720, initial-scale=1.0" name="viewport"/>
+<title>Machine Learning Pipeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            background-color: #f8fafc; /* Slate 50 */
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Blobs (Simulating Gradient) */
+        .blob-1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 600px;
+            height: 720px;
+            background-color: #f1f5f9; /* Slate 100 */
+            z-index: 0;
+            /* Using clip-path to create an interesting shape instead of gradient */
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+        }
+        
+        .blob-2 {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            width: 300px;
+            height: 300px;
+            background-color: #e0e7ff; /* Indigo 100 */
+            border-radius: 50%;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 60px;
+        }
+
+        /* Header Styles */
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #eef2ff;
+            color: #4f46e5;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #e0e7ff;
+            margin-bottom: 12px;
+        }
+
+        /* Pipeline Container */
+        .pipeline-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        /* Vertical Line connecting nodes */
+        .connector-line {
+            position: absolute;
+            top: 40px;
+            bottom: 40px;
+            left: 50%;
+            width: 4px;
+            background-color: #e2e8f0;
+            transform: translateX(-50%);
+            z-index: 0;
+            border-radius: 4px;
+        }
+
+        /* Pipeline Node */
+        .pipeline-node {
+            background-color: white;
+            border-radius: 16px;
+            padding: 16px 24px;
+            width: 700px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+            margin-bottom: 24px;
+        }
+
+        .pipeline-node:last-child {
+            margin-bottom: 0;
+        }
+
+        .pipeline-node:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            border-color: #c7d2fe;
+        }
+
+        /* Icon Container */
+        .node-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        /* Colors for Nodes */
+        .node-slate .node-icon { background-color: #f1f5f9; color: #475569; }
+        .node-slate { border-left: 5px solid #64748b; }
+
+        .node-blue .node-icon { background-color: #eff6ff; color: #2563eb; }
+        .node-blue { border-left: 5px solid #3b82f6; }
+
+        .node-indigo .node-icon { background-color: #eef2ff; color: #4f46e5; }
+        .node-indigo { border-left: 5px solid #6366f1; }
+
+        .node-violet .node-icon { background-color: #f5f3ff; color: #7c3aed; }
+        .node-violet { border-left: 5px solid #8b5cf6; }
+
+        .node-teal .node-icon { background-color: #f0fdfa; color: #0d9488; }
+        .node-teal { border-left: 5px solid #14b8a6; }
+
+        /* Step Number */
+        .step-badge {
+            position: absolute;
+            left: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background-color: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #64748b;
+            font-size: 14px;
+            z-index: 2;
+        }
+        
+        .active-step {
+            border-color: #6366f1;
+            color: #6366f1;
+            background-color: #eef2ff;
+        }
+
+        /* Arrow styling between nodes */
+        .arrow-down {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #cbd5e1;
+            font-size: 18px;
+            z-index: 1;
+        }
+
+        .arrow-1 { top: 92px; }
+        .arrow-2 { top: 200px; }
+        .arrow-3 { top: 308px; }
+        .arrow-4 { top: 416px; }
+
+    </style>
+<link href="slide-nav.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Background Elements -->
+<div class="blob-1"></div>
+<div class="blob-2"></div>
+<div class="main-container">
+<!-- Header -->
+<div class="flex flex-col items-center mb-4">
+<div class="header-badge">
+<i class="fa-solid fa-code-branch"></i>
+<span>Technical Workflow</span>
+</div>
+<h1 class="text-3xl font-bold text-slate-800" style="font-family: 'Space Grotesk', sans-serif;">Machine Learning Pipeline</h1>
+<p class="text-slate-500 text-base mt-2">End-to-end data processing and prediction workflow for the sales forecasting engine.</p>
+</div>
+<!-- Pipeline Workflow -->
+<div class="pipeline-wrapper">
+<!-- Vertical connecting line -->
+<div class="connector-line"></div>
+<!-- Arrows -->
+<div class="arrow-down arrow-1"><i class="fa-solid fa-chevron-down"></i></div>
+<div class="arrow-down arrow-2"><i class="fa-solid fa-chevron-down"></i></div>
+<div class="arrow-down arrow-3"><i class="fa-solid fa-chevron-down"></i></div>
+<div class="arrow-down arrow-4"><i class="fa-solid fa-chevron-down"></i></div>
+<!-- Stage 1: Data Collection -->
+<div class="pipeline-node node-slate">
+<!-- <div class="step-badge">1</div> -->
+<div class="node-icon">
+<i class="fa-solid fa-database"></i>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-slate-800">Historical Invoice Data</h3>
+<p class="text-sm text-slate-500 mt-1">Extraction of raw transaction logs, customer records, and time-series invoice data from Cloud Database.</p>
+</div>
+<div class="px-3 py-1 bg-slate-100 text-slate-600 rounded text-xs font-semibold">
+                    INPUT
+                </div>
+</div>
+<!-- Stage 2: Preprocessing -->
+<div class="pipeline-node node-blue">
+<!-- <div class="step-badge">2</div> -->
+<div class="node-icon">
+<i class="fa-solid fa-filter"></i>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-slate-800">Data Cleaning &amp; Preprocessing</h3>
+<p class="text-sm text-slate-500 mt-1">Handling missing values, outlier detection, data normalization, and timestamp formatting.</p>
+</div>
+<div class="px-3 py-1 bg-blue-50 text-blue-600 rounded text-xs font-semibold">
+                    PROCESS
+                </div>
+</div>
+<!-- Stage 3: Feature Engineering -->
+<div class="pipeline-node node-indigo">
+<!-- <div class="step-badge">3</div> -->
+<div class="node-icon">
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-slate-800">Feature Engineering</h3>
+<p class="text-sm text-slate-500 mt-1">Creating lag features, rolling windows, and categorical encoding to enhance model performance.</p>
+</div>
+<div class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded text-xs font-semibold">
+                    TRANSFORM
+                </div>
+</div>
+<!-- Stage 4: Model Training -->
+<div class="pipeline-node node-violet">
+<!-- <div class="step-badge">4</div> -->
+<div class="node-icon">
+<i class="fa-brands fa-python"></i>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-slate-800">Linear Regression Model</h3>
+<p class="text-sm text-slate-500 mt-1">Training the Scikit-Learn regression algorithm on processed historical data to learn trends.</p>
+</div>
+<div class="px-3 py-1 bg-violet-50 text-violet-600 rounded text-xs font-semibold">
+                    MODEL
+                </div>
+</div>
+<!-- Stage 5: Prediction -->
+<div class="pipeline-node node-teal">
+<!-- <div class="step-badge active-step">5</div> -->
+<div class="node-icon">
+<i class="fa-solid fa-chart-line"></i>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-slate-800">Sales Forecast Prediction</h3>
+<p class="text-sm text-slate-500 mt-1">Generating future revenue estimates and visualizing trends on the dashboard.</p>
+</div>
+<div class="px-3 py-1 bg-teal-50 text-teal-600 rounded text-xs font-semibold">
+                    OUTPUT
+                </div>
+</div>
+</div>
+<!-- Citation Note -->
+<div class="absolute bottom-6 left-60 right-60 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm rounded-full border border-slate-200">
+<i class="fa-solid fa-book-open text-slate-400 text-xs"></i>
+<p class="text-xs text-slate-500 font-medium">Methodology adapted from: <span class="italic">Pedregosa et al. (2011). Scikit-learn: Machine Learning in Python.</span></p>
+</div>
+</div>
+<!-- Slide Number -->
+<div class="absolute bottom-6 right-8 text-slate-400 text-sm font-medium">
+            09
+        </div>
+</div>
+<script src="slide-nav.js"></script>
+</body>
+</html>
